@@ -5,7 +5,9 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.Text
@@ -36,6 +38,7 @@ class MainActivity : ComponentActivity() {
 fun MainPage() {
 
     var dispAddFunText by remember { mutableStateOf("按下按鈕產生數字") }
+    var dispSquareFunText by remember { mutableStateOf("按下按鈕產生數字") }
 
     Column(
         modifier = Modifier
@@ -55,6 +58,19 @@ fun MainPage() {
             dispAddFunText = "隨機數字: $num1 + $num2 = $result"
         }) {
             Text("產生並相加")
+        }
+
+        Spacer(Modifier.height(30.dp))
+
+        Text(text = dispSquareFunText)
+
+        Button(onClick = {
+            val num = (1..30).random()
+            val helper = MathHelper()
+            val result = helper.square(num)
+            dispSquareFunText = "隨機數字: $num ^2 = $result"
+        }) {
+            Text("產生平方")
         }
     }
 }

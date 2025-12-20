@@ -50,7 +50,7 @@ dependencies {
     implementation(libs.androidx.ui.tooling.preview)
     implementation(libs.androidx.material3)
 
-    implementation("dev.someone.libs:utils-math:0.0.1")
+    implementation("dev.someone.libs:utils-math:0.0.2")
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
